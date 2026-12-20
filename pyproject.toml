@@ -1,5 +1,5 @@
 [project]
-name = "sqlite-risk-insurance-predictor"
+name = "fraud-insurance-risk-engine"
 version = "1.0.0"
 description = "Transaction fraud, claim risk and a composite insurance index on SQLite, served with FastAPI and Streamlit"
 requires-python = ">=3.11"

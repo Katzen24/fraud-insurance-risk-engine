@@ -1,6 +1,6 @@
 x-app: &app
   build: .
-  image: sqlite-risk-insurance-predictor:latest
+  image: fraud-insurance-risk-engine:latest
   env_file:
     - path: .env
       required: false

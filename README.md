@@ -1,4 +1,4 @@
-# sqlite-risk-insurance-predictor
+# fraud-insurance-risk-engine
 
 Three risk signals in one pipeline, stored in a single SQLite file and served through a FastAPI backend with a Streamlit front end:
 
