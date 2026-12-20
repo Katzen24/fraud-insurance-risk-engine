@@ -1,0 +1,14 @@
+[project]
+name = "sqlite-risk-insurance-predictor"
+version = "1.0.0"
+description = "Transaction fraud, claim risk and a composite insurance index on SQLite, served with FastAPI and Streamlit"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:Using `httpx`"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"

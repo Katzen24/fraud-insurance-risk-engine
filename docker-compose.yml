@@ -1,0 +1,43 @@
+x-app: &app
+  build: .
+  image: sqlite-risk-insurance-predictor:latest
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ./data:/app/data
+    - ./models:/app/models
+    - ${TRANSACTIONS_HOST_DIR:-./data/raw/transactions}:/app/data/raw/transactions:ro
+    - ${CLAIMS_HOST_DIR:-./data/raw/claims}:/app/data/raw/claims:ro
+
+services:
+  pipeline:
+    <<: *app
+    command: ["sh", "-c", "python -m src.pipeline --source $${PIPELINE_SOURCE:-auto} $${PIPELINE_FLAGS---if-missing}"]
+    restart: "no"
+
+  api:
+    <<: *app
+    command: ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    depends_on:
+      pipeline:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+
+  dashboard:
+    <<: *app
+    command: ["streamlit", "run", "app/dashboard.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy

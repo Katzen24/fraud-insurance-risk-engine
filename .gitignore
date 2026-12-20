@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches and reports
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+*.log
+
+# Secrets and personal settings (keep the template)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+kaggle.json
+.claude/settings.local.json
+
+# Editors and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated data: SQLite database, samples and raw CSVs (keep the folders)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+data/sample/*.csv
+data/raw/**/*
+!data/raw/transactions/
+!data/raw/claims/
+!data/raw/transactions/.gitkeep
+!data/raw/claims/.gitkeep
+
+# Trained models (keep the folder)
+models/*
+!models/.gitkeep
